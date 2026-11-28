@@ -50,10 +50,10 @@ a{color:var(--acc)}
 .sl{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:14px}
 @media(max-width:860px){.sl{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.sl{grid-template-columns:repeat(2,1fr)}}
 .lb{height:84px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 16px;display:flex;align-items:center;justify-content:center}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:transparent;mix-blend-mode:multiply}
 .cg{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:14px}.cg[style*="--c:1"]{max-width:640px}.cg .org{margin:0}@media(max-width:860px){.cg{grid-template-columns:1fr!important;max-width:none!important}}
 #dwrap h2{font-size:22px;margin:0}
-.oh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.lg-top{height:34px;width:auto;max-width:120px;object-fit:contain}
+.oh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.lg-top{height:34px;width:auto;max-width:120px;object-fit:contain;background:transparent;mix-blend-mode:multiply}
 .tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
 .tabs button{all:unset;cursor:pointer;padding:8px 14px;font-size:14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}.tabs button:focus-visible{outline:3px solid var(--acc)}
@@ -69,7 +69,7 @@ a{color:var(--acc)}
 .cr{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.cr.dup{border-color:#E8B4AE;background:#FFF8F7}
 .crh h3{margin:0;font-size:15px}.crh>span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}.crh .tag{margin-left:2px}
 .cr ul{list-style:none;margin:10px 0 0;padding:0}.cr li{padding:7px 0;border-top:1px solid var(--line);font-size:13px}
-.crn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.crn img{height:22px;width:auto;max-width:70px;object-fit:contain}
+.crn{display:flex;align-items:center;gap:8px;margin-bottom:4px}.crn img{height:22px;width:auto;max-width:70px;object-fit:contain;background:transparent;mix-blend-mode:multiply}
 .lb{cursor:pointer;transition:border-color .15s,box-shadow .15s}.lb:hover,.lb:focus-visible{border-color:var(--acc);outline:none}
 .lb.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 #op{grid-column:1/-1;margin:2px 0 4px;padding:0;border:0}
@@ -78,7 +78,7 @@ a{color:var(--acc)}
 .opc h3{padding-right:170px}
 #sl .lb[hidden]{display:none}
 @media(max-width:600px){.opx{position:static;display:block;margin-bottom:8px}.opc h3{padding-right:0}}
-.oph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.oph img{height:52px;width:auto;max-width:180px;object-fit:contain}.oph a{font-size:14px}
+.oph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.oph img{height:52px;width:auto;max-width:180px;object-fit:contain;background:transparent;mix-blend-mode:multiply}.oph a{font-size:14px}
 .opc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}.opc h3{margin:0;font-size:17px}
 .opc dl{display:grid;grid-template-columns:190px 1fr;gap:8px 16px;margin:12px 0 0;font-size:14px}.opc dt{color:var(--mut)}.opc dd{margin:0}
 @media(max-width:600px){.opc dl{grid-template-columns:1fr;gap:2px}.opc dd{margin-bottom:8px}}
@@ -100,16 +100,20 @@ const LG={"DDHH": "data:image/webp;base64,UklGRv6VAQBXRUJQVlA4WAoAAAAQAAAASQMA7Q
 const LN={DDHH:"ONU Derechos Humanos",ACNUR:"ACNUR",DRC:"DRC",FAO:"FAO",HI:"HI",OIM:"OIM",OPS:"OPS",PMA:"PMA",SC:"Save the Children",WV:"World Vision",HALU:"Fundación Halü",SIG:"Fundación Significarte",UNICEF:"UNICEF"};
 const LR=[[/derechos humanos|\bacnudh\b|\boacnudh\b|\bohchr\b/,"DDHH"],[/acnur|unhcr/,"ACNUR"],[/\bdrc\b|consejo danes|danish refugee/,"DRC"],[/\bfao\b/,"FAO"],[/\bhi\b|humanity (and|&) inclusion|handicap/,"HI"],[/\boim\b|\biom\b/,"OIM"],[/\bops\b|\bpaho\b|panamericana de la salud/,"OPS"],[/\bpma\b|\bwfp\b|programa mundial de alimentos/,"PMA"],[/save the children/,"SC"],[/world vision/,"WV"],[/halu/,"HALU"],[/sig\w*ficarte/,"SIG"],[/unicef/,"UNICEF"]];
 const ORDER=["PMA","ACNUR","OIM","UNICEF","FAO","OPS","DDHH","SC","HALU","SIG","HI","DRC","WV"];
-let fs=null,sel=null,q="",view="paq";
+let fs=new Set(),sel=null,q="",view="paq";
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const lk=n=>{n=norm(n);for(const[re,k]of LR)if(new RegExp(re).test(n))return k;return null};
 const lg=(n,c)=>{const k=lk(n);return k?'<img class="lg-'+c+'" alt="'+LN[k]+'" src="'+LG[k]+'">':""};
-const ok=r=>real(r)&&(!fs||r.S.includes(fs))&&(!q||norm(r.lider+" "+r.impl).includes(q));
+const ok=r=>real(r)&&(!fs.size||r.S.some(s=>fs.has(s)))&&(!q||norm(r.lider+" "+r.impl).includes(q));
 function boot(data){D=data;D.forEach(r=>{r.S=sp(r.sector);r.P=sp(r.paquete)});
  sectors=[...new Set(D.flatMap(r=>r.S))].sort((a,b)=>a.localeCompare(b,"es"));
  muns=G.map(g=>({...g,rs:D.filter(r=>r.mun==g.m&&real(r))}));chips();draw()}
 const bar=$("#bar");
-function chips(){bar.innerHTML="";[["Todos",null],...sectors.map(s=>[s,s])].forEach(([t,v])=>{const b=document.createElement("button");b.className="chip";if(v)b.style.setProperty("--c",col(v));b.innerHTML=(v?"<i></i>":"")+t;b.setAttribute("aria-pressed",fs===v);b.onclick=()=>{fs=v;chips();draw()};bar.append(b)})}
+function chips(){bar.innerHTML="";[["Todos",null],...sectors.map(s=>[s,s])].forEach(([t,v])=>{
+ const b=document.createElement("button");b.className="chip";if(v)b.style.setProperty("--c",col(v));
+ b.innerHTML=(v?"<i></i>":"")+t;b.setAttribute("aria-pressed",v?fs.has(v):fs.size===0);
+ b.onclick=()=>{if(v){fs.has(v)?fs.delete(v):fs.add(v)}else fs.clear();chips();draw()};
+ bar.append(b)})}
 const svg=$("#svg"),tip=$("#tip");
 function strip(){const sl=$("#sl");if(sl.childElementCount)return;ORDER.forEach(k=>{const d=document.createElement("div");d.className="lb";d.dataset.k=k;d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-pressed","false");d.title="Ver proyecto de "+LN[k];d.innerHTML='<img alt="'+LN[k]+'" src="'+LG[k]+'">';sl.append(d)})}
 // Escala de calor: de azul muy claro (menos socios) a azul oscuro (más socios)
@@ -133,8 +137,8 @@ function draw(){strip();
 }
 function overview(){
  const l=muns.map(m=>[m.m,m.rs.filter(ok).length]).filter(a=>a[1]).sort((a,b)=>a[0].localeCompare(b[0],"es")),mx=Math.max(1,...l.map(a=>a[1])),emp=muns.filter(m=>!m.rs.length).map(m=>m.m);
- $("#panel").innerHTML='<h2>Resumen</h2><div class="sub">Toca un municipio de la lista para conocer las comunidades de intervención de cada socio.</div>'+(l.length?l.map(a=>'<div class="rk"><button data-m="'+a[0]+'"'+(a[0]==sel?' style="font-weight:900;text-decoration:underline"':"")+'>'+a[0]+'</button><span style="width:'+a[1]/mx*100+'%"></span><b>'+a[1]+'</b></div>').join(""):'<p>Ningún registro coincide con los filtros.</p>');
- document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{sel=b.dataset.m;view="com";draw()});
+ $("#panel").innerHTML='<h2>Resumen</h2><div class="sub">Toca un municipio de la lista para conocer los socios, sectores, comunidades y cruces.</div>'+(l.length?l.map(a=>'<div class="rk"><button data-m="'+a[0]+'"'+(a[0]==sel?' style="font-weight:900;text-decoration:underline"':"")+'>'+a[0]+'</button><span style="width:'+a[1]/mx*100+'%"></span><b>'+a[1]+'</b></div>').join(""):'<p>Ningún registro coincide con los filtros.</p>');
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{sel=b.dataset.m;view="paq";draw()});
 }
 let lastSel=null;
 function show(){
@@ -221,7 +225,7 @@ function others(d,c){if(!ALL)ALL=idx(D);const e=ALL.get(ck(d.mun,c));return e?[.
 const crosses=rs=>[...idx(rs).values()].filter(e=>e.by.size>1).sort((a,b)=>(shared(b).length>0)-(shared(a).length>0)||b.by.size-a.by.size||az(a.com,b.com));
 window.cruCount=rs=>crosses(rs).length;
 window.cruView=function(rs){const L=crosses(rs);
- if(!L.length)return '<p>No hay comunidades con más de un socio en este municipio'+(fs||q?' con los filtros actuales':'')+'.</p>';
+ if(!L.length)return '<p>No hay comunidades con más de un socio en este municipio'+(fs.size||q?' con los filtros actuales':'')+'.</p>';
  const dup=L.filter(e=>shared(e).length).length;
  return '<p class="sub">'+L.length+(L.length==1?' comunidad tiene':' comunidades tienen')+' más de un socio. '+(dup?'<b class="warn">'+dup+'</b> con el mismo sector en más de una organización (posible duplicación). ':'')+(dup<L.length?(dup?'En las demás':'En todas')+' los socios trabajan sectores distintos (complementariedad).':'')+'</p>'+
  '<div class="cru">'+L.map(e=>{const sh=shared(e);return '<div class="cr'+(sh.length?' dup':'')+'"><div class="crh"><h3>'+es(e.com)+'</h3><span>'+e.by.size+' socios'+(sh.length?' · mismo sector: '+sh.map(s=>'<span class="tag" style="--c:'+col(s)+'">'+es(s)+'</span>').join(" "):'')+'</span></div><ul>'+
