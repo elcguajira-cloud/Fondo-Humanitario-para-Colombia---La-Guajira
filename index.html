@@ -248,6 +248,26 @@ header .upd{max-width:none;margin:0;padding:0;color:var(--mut);font-size:12px}
   box-shadow:0 2px 6px rgba(22,38,46,.08),0 1px 2px rgba(22,38,46,.04);
  }
 }
+.sector-list,
+.summary-sectors,
+.cr-sectors{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:flex-start;
+ gap:6px;
+ min-width:0;
+}
+.sector-list .tag,
+.summary-sectors .tag,
+.cr-sectors .tag{
+ min-width:0;
+ max-width:100%;
+ margin:0;
+}
+.crh>span{gap:6px}
+@media(max-width:520px){
+ .sector-grid .org li:not(.f){grid-template-columns:minmax(0,1fr);gap:6px}
+}
 </style></head><body>
 <header><div class="logos"><img id="lg1" class="logo" alt="Logo del FHC" src="logos/fhc.png"><img id="lg2" class="logo" alt="Logo del ELC" src="logos/elc.png"></div><h1>Fondo Humanitario para Colombia – La Guajira</h1><p class="intro">Esta herramienta presenta las organizaciones que hacen parte del Fondo Humanitario para Colombia (FHC) que tendrán acciones en el departamento de La Guajira, correspondientes a la segunda fase de la asignación. Los municipios corresponden a la severidad 4 definida en el Plan de Respuesta a Necesidades Humanitarias (HNRP) 2026.</p><p class="upd" id="upd" hidden></p></header>
 <section class="summary-stats" aria-label="Cifras de respuesta en La Guajira" aria-live="polite"><div class="stat"><strong id="stat-mun">—</strong><span class="stat-label">Municipios con socios</span></div><div class="stat"><strong id="stat-partners">—</strong><span class="stat-label">Socios</span></div><div class="stat"><strong id="stat-communities">—</strong><span class="stat-label">Comunidades asistidas</span></div><div class="stat alert"><strong id="stat-duplicates">—</strong><span class="stat-label">Comunidades con posible duplicación</span></div></section>
@@ -362,7 +382,7 @@ function show(){
  else h+='<div class="cg sector-grid" style="--c:'+Math.min(rs.length,3)+'">'+rs.map(r=>{const pair=r.S.length==r.P.length;
   const pairs=pair?r.S.map((s,i)=>[s,r.P[i]]).sort((a,b)=>az(a[0],b[0])||az(a[1],b[1])):[];
   return '<div class="org">'+window.partnerHead(r.lider,r.impl,false,true)+'<ul>'+
-  (pair?pairs.map(([s,p])=>'<li><span class="tag" style="--c:'+col(s)+'">'+sectorMarkup(s)+'</span><span>'+p+'</span></li>'):[ '<li class="f"><span>'+[...r.S].sort(az).map(s=>'<span class="tag" style="--c:'+col(s)+';margin-right:4px">'+sectorMarkup(s)+'</span>').join("")+'</span></li>',...[...r.P].sort(az).map(p=>'<li class="f"><span>'+p+'</span></li>')]).join("")+'</ul></div>'}).join("")+'</div>';
+  (pair?pairs.map(([s,p])=>'<li><span class="tag" style="--c:'+col(s)+'">'+sectorMarkup(s)+'</span><span>'+p+'</span></li>'):[ '<li class="f"><span class="sector-list">'+[...r.S].sort(az).map(s=>'<span class="tag" style="--c:'+col(s)+'">'+sectorMarkup(s)+'</span>').join("")+'</span></li>',...[...r.P].sort(az).map(p=>'<li class="f"><span>'+p+'</span></li>')]).join("")+'</ul></div>'}).join("")+'</div>';
  $("#detail").innerHTML=h;
  document.querySelectorAll("#detail .tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;show()});
  document.querySelectorAll(".dup-toggle").forEach(b=>b.onclick=()=>{dupOnly=!dupOnly;show()});
