@@ -488,6 +488,13 @@ Promise.all([loadLib(),fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"}).then
   scanCounts(document);
   const detail=document.querySelector("#detail");
   const cards=detail.querySelectorAll(".org,.cr,.opc");
+  detail.querySelectorAll(".cg,.cru").forEach(grid=>{
+   const gridCards=[...grid.children].filter(el=>el.matches(".org,.cr"));
+   if(!gridCards.length)return;
+   gridCards.forEach(card=>card.style.height="auto");
+   const maxHeight=Math.max(...gridCards.map(card=>card.scrollHeight));
+   gridCards.forEach(card=>card.style.height=maxHeight+"px");
+  });
   if(cards.length)enter(cards,32);
   else enter(detail.querySelectorAll(".tabs + p"),0)
  }
