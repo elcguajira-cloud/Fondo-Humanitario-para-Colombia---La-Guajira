@@ -188,6 +188,49 @@ header .upd{max-width:none;margin:0;padding:0;color:var(--mut);font-size:12px}
 @media(max-width:860px){.sector-grid,.sector-grid[style*="--c:2"],.sector-grid[style*="--c:3"]{grid-template-columns:1fr!important;max-width:none}}
 @media(max-width:640px){.map-label.san-juan{font-size:clamp(8px,2.3vw,9px)}.map-label.san-juan strong{font-size:clamp(14px,4vw,16px)}}
 @media(max-width:640px){.summary-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 14px 4px}.stat{padding:8px 10px}.stat:first-child{padding-left:0}.stat:nth-child(3){border-left:0;padding-left:0}.stat strong{font-size:25px}.stat-label{font-size:10px}header h1{font-size:clamp(24px,6.6vw,30px);white-space:normal;line-height:1.13}.intro{font-size:14px}.map-label{font-size:10px;padding:2px 4px}.map-label strong{font-size:16px}.map-label.san-juan{max-width:14%;font-size:7.5px}.map-label.san-juan strong{font-size:14px}.map-place{font-size:12px}.map .leg{align-items:flex-start;flex-direction:column}.overview-table th{font-size:9px}.overview-table td,.overview-table button{font-size:11px}.overview-table th:first-child,.overview-table td:first-child{width:34%}.overview-table th:nth-child(2){width:14%}.overview-table th:nth-child(3){width:21%}.overview-table th:nth-child(4){width:31%}.detail-tools{position:sticky;top:0;z-index:4;margin:0 -2px 12px;padding:6px 2px 8px;background:var(--panel)}.detail-context{margin:0 0 6px}.tabs{position:static;gap:6px;margin-bottom:0;padding:0;border:0;background:transparent}.tabs button{min-height:44px;padding:7px 6px;font-size:12px;box-shadow:0 3px 8px rgba(22,38,46,.10)}.community-card summary{grid-template-columns:minmax(0,1fr) auto}.community-card .summary-sectors,.community-card .summary-total{grid-column:1/2}.footer{padding:0 14px 20px}.lb{height:78px;padding:8px}.cru{grid-template-columns:1fr!important;gap:7px}.cr{padding:8px 10px}.cr li{gap:5px;padding:5px 0}.cr li .partner-head{gap:12px}.cr-sectors .tag{font-size:10px}.cr h3{font-size:13.5px}}
+
+/* Transparent logo and detail-tab surfaces */
+.logo,
+.lb img,
+.lg-top,
+.oph img,
+.partner-logo img,
+.sector-icon{
+ background:transparent;
+}
+.lb,
+.lb.on,
+#sl .lb,
+#sl .lb.on,
+.partner-logo,
+#detail .partner-logo,
+.oph img{
+ border:0;
+ background:transparent;
+ box-shadow:none;
+}
+.partner-logo{
+ padding:0;
+}
+.tabs button,
+.tabs button[aria-selected=true],
+.tabs button:active{
+ background:transparent;
+ box-shadow:none;
+}
+.tabs button{
+ border:0;
+ border-bottom:3px solid transparent;
+ border-radius:0;
+}
+.tabs button[aria-selected=true]{
+ border-bottom-color:var(--ocha-blue);
+}
+@media(max-width:640px){
+ .tabs button{
+  box-shadow:none;
+ }
+}
 </style></head><body>
 <header><div class="logos"><img id="lg1" class="logo" alt="Logo del FHC" src="logos/fhc.png"><img id="lg2" class="logo" alt="Logo del ELC" src="logos/elc.png"></div><h1>Fondo Humanitario para Colombia – La Guajira</h1><p class="intro">Esta herramienta presenta las organizaciones que hacen parte del Fondo Humanitario para Colombia (FHC) que tendrán acciones en el departamento de La Guajira, correspondientes a la segunda fase de la asignación. Los municipios corresponden a la severidad 4 definida en el Plan de Respuesta a Necesidades Humanitarias (HNRP) 2026.</p><p class="upd" id="upd" hidden></p></header>
 <section class="summary-stats" aria-label="Cifras de respuesta en La Guajira" aria-live="polite"><div class="stat"><strong id="stat-mun">—</strong><span class="stat-label">Municipios con socios</span></div><div class="stat"><strong id="stat-partners">—</strong><span class="stat-label">Socios</span></div><div class="stat"><strong id="stat-communities">—</strong><span class="stat-label">Comunidades asistidas</span></div><div class="stat alert"><strong id="stat-duplicates">—</strong><span class="stat-label">Comunidades con posible duplicación</span></div></section>
